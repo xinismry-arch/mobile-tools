@@ -26,7 +26,7 @@ h1{font-size:30px;letter-spacing:.04em;line-height:1.36}
 h2{font-size:22px;line-height:1.4}
 h3{font-size:17px;line-height:1.5}
 #top{background:var(--card);border-bottom:1px solid var(--line)}
-.headinner,.brand,.tools,nav,.modes,.row,.tabs,.pills,.scopes,.chips,.searchbox,.titlebar,.meta,.controls,.backup,.timeslabel{display:flex;align-items:center}
+.headinner,.brand,.tools,nav,.modes,.row,.tabs,.pills,.scopes,.chips,.searchbox,.titlebar,.meta,.controls,.backup,.delivery{display:flex;align-items:center}
 .headinner,.row,.titlebar{justify-content:space-between}
 .headinner{min-height:78px;gap:24px}
 .brand{white-space:nowrap;gap:11px;font-size:21px;letter-spacing:.065em}
@@ -42,14 +42,15 @@ nav{gap:6px}
 .searchbtn,.close{border-radius:50%;background:#f2f5ef;width:42px;height:42px;flex-shrink:0}
 #main{padding:32px 0 64px}
 .spread{display:grid;grid-template-columns:245px minmax(0,1fr);gap:34px;align-items:start}
-aside{position:sticky;top:18px}
+aside{position:sticky;top:110px}
 .times,.guides,.column,.listbox,.pad,.note{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 3px 12px #31493803}
 .times{padding:18px 14px 15px}
-.timeslabel,.guides h3{padding-left:5px;font-weight:650;font-size:15px;color:var(--green);gap:7px}
-.whenrow{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:11px}
-.whenrow+.timeslabel{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.guides h3{padding-left:5px;font-weight:650;font-size:15px;color:var(--green)}
+.delivery{flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:11px;font-size:14px;color:var(--sub)}
+.delivery .modes{flex:1;padding:3px}
+.delivery .modes button{flex:1;min-width:0;white-space:nowrap;padding:5px 7px}
+.whenrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .when{min-height:43px;background:#f6f7f3;border-radius:11px;font-size:14px;color:#394d46;white-space:nowrap}
-.days .when{background:#eff6ee}
 .when[aria-pressed=true],.primary{background:var(--green);color:white;font-weight:600}
 .guides{margin-top:16px;padding:15px}
 .guides h3{margin-bottom:9px}
@@ -57,6 +58,10 @@ aside{position:sticky;top:18px}
 .quick img{width:62px;height:48px;object-fit:cover;border-radius:10px}
 .quick svg{margin-left:auto;color:var(--faint)}
 .lead{margin-bottom:6px}
+.extra-guide{margin-top:12px}
+.extra-guide>summary{width:100%;justify-content:space-between;padding:12px 18px;background:var(--tag);color:var(--dark);font-weight:600;font-size:15px}
+.extra-guide>.refs{margin:0 18px 12px}
+#main:has(.scenes){padding-top:10px}
 .jump,.link{color:var(--green);font-size:14px;min-height:38px;gap:3px}
 .jump{font-weight:600}
 .care-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0 14px}
@@ -191,10 +196,11 @@ textarea{display:block;width:100%;resize:vertical;min-height:116px;padding:12px;
 @media(max-width:940px){
  .spread{display:block}
  aside{position:static}
- .guides,.timeslabel{display:none}
- .times{display:grid;grid-template-columns:2fr 1fr;gap:8px;padding:9px;border-radius:18px;margin-bottom:20px}
+ .guides{display:none}
+ .times{padding:9px;border-radius:18px;margin-bottom:20px}
+ .delivery{padding-left:7px;margin-bottom:7px}
+ .delivery .modes{max-width:166px}
  .whenrow{grid-template-columns:repeat(4,1fr);gap:6px;margin:0}
- .days{grid-template-columns:repeat(2,1fr)}
  .headinner{gap:10px}
  .tools{gap:10px}
  .tab{padding:10px 9px;gap:5px}
@@ -210,8 +216,6 @@ textarea{display:block;width:100%;resize:vertical;min-height:116px;padding:12px;
  .tab[aria-current]{background:none}
  .tab[aria-current] svg{stroke-width:2.35}
  #main{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
- .times{display:block}
- .days{grid-template-columns:repeat(4,1fr);margin-top:6px}
  .filter{display:block;padding:10px 0}
  .filter .row{margin-top:11px}
  .library{max-width:660px}
@@ -233,7 +237,7 @@ textarea{display:block;width:100%;resize:vertical;min-height:116px;padding:12px;
  #main{padding-top:13px}
  .times{margin:0 -2px 15px;padding:7px;border-radius:16px}
  .whenrow{gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
- .days{margin-top:5px}
+ #main:has(.scenes){padding-top:4px}
  .when{min-height:40px;font-size:14px;letter-spacing:0;border-radius:9px}
  .summary{padding:11px 16px;font-size:14px}
  h1{font-size:24px}
@@ -400,18 +404,19 @@ function timeline(mode){
  care,
  c?['翻身和管路','需要翻身、换垫或如厕先按铃。让护士协助避开伤口和管路，不要拉拽尿管或自己拔管。','19 46 50']:clean,
  c?['喝水和吃饭','问清能否饮水、从哪类食物开始。允许后才取杯子和餐具。','25 26 64 65']:['第一次下床','先请医护确认能否起身，尤其是麻醉后。有人扶稳再走，头晕或排尿困难及时按铃。','44 46'],
- ['准备亲喂','换方便解开的衣服。请护士示范让妈妈和宝宝都舒服的姿势，别让宝宝压到伤口。','40 89'],together
+ ['准备亲喂','洗净双手，先让自己坐稳或躺稳。请护士示范让妈妈和宝宝都舒服的姿势，别让宝宝压到伤口。','120 40 89'],together
  ],baby:[feed,change,apart],warning:{mom:bleeding,baby:danger},refs:{mom:'zj post v warn food pump',baby:'food diaper yellow'}},
  {key:'night',name:'当天晚上',intro:{mom:'把呼叫器和替换用的干净垫巾放在手边。',baby:'尿裤和小方巾放在手边，喂完再安顿宝宝睡觉。'},mom:[
  c?['切口痛或要翻身','疼痛影响休息、喂奶或翻身时，请护士评估止痛和体位。管路不舒服就按铃。','40 89 19']:['会阴痛或要如厕','按医护示范清洁和换垫。疼痛明显或排不出尿就按铃，冷敷先征得同意。','48 49 37'],
  ['夜里换垫','先洗手。湿脏了及时换，换下的垫子先问护士要不要留作观察或计量。','19 22 37 38'],
- ['起夜和休息','还没获准下床或感到头晕时先按铃。第一次起身请医护协助，别独自去洗手间。','44 46 61']
+ ['起夜和休息','还没获准下床或感到头晕时先按铃。第一次起身请医护协助，别独自去洗手间。','44 46 61'],
+ ['困了先求助','抱着宝宝开始犯困时，请人帮忙把宝宝放回小床。不要在沙发或椅子上抱着宝宝睡。','40 89']
  ],baby:[['夜里喂奶','把小方巾放在手边。妈妈困倦或抱不稳时，先呼叫协助，再接抱宝宝。','79'],change,rest],warning:{mom:bleeding,baby:danger},refs:{mom:'zj post v warn',baby:'food diaper sleep yellow'}},
  {key:'morning',name:'次日早晨',intro:{mom:c?'查房时问清今天能怎么吃、怎么活动、管路怎么处理。':'查房时问清出血、会阴恢复和排尿情况。',baby:'趁查房，问清宝宝吃奶、尿便和黄疸检查的情况。'},mom:[
  c?['床边查房','说明切口疼痛、出血和排气情况。问何时能吃喝、何时由医护处理尿管、伤口要不要换药。','25 52 37']:clean,
  ['起身、如厕','先请医护确认能下床，有人扶着坐稳、站稳再走。出现头晕立刻停下求助，排尿困难告诉护士。','44 47 62'],
  ['洗漱换衣','坐稳再洗脸刷牙，换上干净内裤和前开襟衣物。腰口避开不舒服的位置。','54 55 38 40'],
- ['喂奶不舒服时','请护士看一次完整的含接。溢乳再取防溢乳垫，湿后及时更换。','41 42 90']
+ ['喂奶不舒服时','请护士看一次完整的含接。溢乳再取防溢乳垫，湿后及时更换。需要挤奶或储奶时先问清病区安排。','41 42 90 91 94']
  ],baby:[['查房时问三件事','最近一次吃奶怎么样、有没有尿和胎便、什么时候看体重和黄疸。病区记录可以直接用。','88 133'],change,['换湿衣服','发现领口、背部或裤子湿了就取干净的替换，脏衣另放。','75 79 87']],warning:{mom:bleeding,baby:danger},refs:{mom:'post c v food warn',baby:'diaper yellow food'}},
  {key:'leave',name:'出院当天',intro:{mom:'拿好出院单和处方，问清复诊安排。',baby:'先核对复测和筛查安排，再准备返程用品。'},mom:[
  ['带回医嘱和药','对好药名、剂量和下一次用药时间。问清伤口怎么护理、哪些情况要复诊。','131 132 52 138'],
@@ -445,9 +450,14 @@ const btn=(act,label,cl='',attr='')=>`<button type="button" class="${cl}" data-d
 const press=v=>`aria-pressed="${!!v}"`;
 const link=(href,name)=>`<a href="${esc(href)}" target="_blank" rel="noreferrer noopener">${esc(name)} ${ic('exit',14)}</a>`;
 const noteKey='carebook-notes-v1';
-let careChoice=null;
-const careFor=()=>careChoice||(['handoff','day1','firstnight','day2'].includes(key)?'baby':'mom');
-let mode='c',page='scene',key='arrive',scope='all',person='all',query='',category='',draft='',editing='',trash='',notes=[],canSave=true;
+const stageKeys={mom:['arrive','before','birth','back','night','morning','leave','home'],baby:['handoff','day1','firstnight','day2']};
+const babyLabels={handoff:'宝宝出生',day1:'第一天',firstnight:'当天晚上',day2:'第二天'};
+const selectedStage={mom:'arrive',baby:'handoff'};
+let careChoice='mom';
+let mode='c',page='scene',scope='all',person='all',query='',category='',draft='',editing='',trash='',notes=[],canSave=true;
+function currentScene(all=timeline(mode)){
+ return all.find(s=>s.key===selectedStage[careChoice])
+}
 let timer;
 function toast(s){
  $('#toast').textContent=s;
@@ -456,10 +466,13 @@ function toast(s){
 function tabs(){
  return [['scene','clock','按场景查'],['items','book','全部用品'],['notes','edit','使用记录']].map(([k,icon,title])=>btn('page:'+k,ic(icon,19)+title,'tab',page===k?'aria-current="page"':'')).join('')
 }
+function deliveryPicker(){
+ return `<div class="modes" role="group" aria-label="分娩方式">${['c','v'].map(m=>btn('mode:'+m,m==='c'?'剖宫产':'顺产','',press(mode===m))).join('')}</div>`
+}
 function header(){
  $('#top').innerHTML=`<div class="wrap headinner"><div class="brand">${logo}待产手册</div>
  <nav aria-label="主导航">${tabs()}</nav>
- <div class="tools">${page==='notes'?'':`<div class="modes" aria-label="分娩方式">${['c','v'].map(m=>btn('mode:'+m,m==='c'?'剖宫产':'顺产','',press(mode===m))).join('')}</div>`}
+ <div class="tools">${page==='items'&&scope==='bag'&&person!=='baby'?deliveryPicker():''}
  ${btn('search',ic('search',21),'searchbtn','aria-label="搜索用品"')}</div></div>`;
  $('#mobile').innerHTML=tabs();
 }
@@ -469,10 +482,12 @@ function sourceList(ids){
  ${[...new Set(ids.split(' ').filter(Boolean))].map(k=>link(sources[k][1],sources[k][0])).join('')}</details>`
 }
 function cardTag(k){return `<span class="portrait" aria-hidden="true"></span><span>${people[k]}</span>`}
-function drawerNav(all){
- const pick=arr=>arr.map(s=>btn('stage:'+s.key,s.name,'when',press(key===s.key))).join('');
- return `<aside><div class="times"><div class="timeslabel">${ic('clock',18)}住院前后</div><div class="whenrow">${pick(all.slice(0,8))}</div><div class="timeslabel">${ic('heart',18)}宝宝出生后</div><div class="whenrow days">${pick(all.slice(8))}</div></div>
- <div id="shortcuts">${shortcuts(careFor())}</div></aside>`
+function drawerNav(all,who){
+ const baby=who==='baby';
+ const buttons=stageKeys[who].map(id=>btn('stage:'+id,baby?babyLabels[id]:all.find(s=>s.key===id).name,'when',press(selectedStage[who]===id))).join('');
+ return `<aside><div class="times" role="group" aria-label="${baby?'宝宝时间线':'妈妈时间线'}">
+ ${baby?'':`<div class="delivery"><span>分娩方式</span>${deliveryPicker()}</div>`}
+ <div class="whenrow">${buttons}</div></div>${shortcuts(who)}</aside>`
 }
 function shortcuts(who){
  if(who==='baby')return '';
@@ -485,27 +500,32 @@ function chip(t){
 function step([title,action,ids]){
  return `<section class="step"><h3>${title}</h3><p>${action}</p><div class="chips">${ids.split(' ').map(chip).join('')}</div></section>`
 }
-function careContent(s,who){
+function careContent(s,who,all){
  const warning=s.warning?.[who];
+ const extra=who!=='baby'?'':babyExtras(all,s.key);
  return `<section class="column carecontent ${who}" aria-label="${people[who]}">
  <p class="summary">${s.intro[who]}</p><div class="steps">${s[who].map(step).join('')}</div></section>
- ${warning?callout(warning):''}${sourceList(s.refs[who])}`
+ ${warning?callout(warning):''}${extra}${sourceList(s.refs[who])}`
+}
+function babyExtras(all,id){
+ const at=k=>all.find(s=>s.key===k);
+ const group=(name,rows,refs)=>`<details class="extra-guide column baby"><summary>${name}${ic('down',17)}</summary><div class="steps">${rows.map(step).join('')}</div>${sourceList(refs)}</details>`;
+ if(id==='handoff')return group('宝宝住院用品和数量',[...at('arrive').baby.slice(1),at('before').baby[1]],at('arrive').refs.baby);
+ if(id==='day2')return group('出院复查与返程',at('leave').baby,at('leave').refs.baby)+group('回家后的准备',at('home').baby,at('home').refs.baby);
+ return ''
 }
 function sceneBody(){
- const all=timeline(mode),s=all.find(t=>t.key===key),who=careFor();
- const quick=s.key==='arrive'?btn('scope:bag','住院携带清单'+ic('right',16),'jump'):s.key==='home'?btn('scope:home','居家用品'+ic('right',16),'jump'):'';
- return `<div class="wrap spread">${drawerNav(all)}<article><div class="lead row"><h1>${s.name}</h1>${quick}</div>
- <div class="care-switch" role="group" aria-label="照顾对象">${Object.keys(people).map(k=>btn('care:'+k,cardTag(k)+ic('check',16),'care-option '+k,press(who===k)+' aria-controls="care-panel"')).join('')}</div>
- <div id="care-panel">${careContent(s,who)}</div></article></div>`;
+ const all=timeline(mode),s=currentScene(all),who=careChoice;
+ const quick=['arrive','handoff'].includes(s.key)?btn('scope:bag','住院携带清单'+ic('right',16),'jump'):['home','day2'].includes(s.key)?btn('scope:home','居家用品'+ic('right',16),'jump'):'';
+ return `<div class="wrap scenes">
+ <div class="care-switch" role="group" aria-label="照顾对象">${Object.keys(people).map(k=>btn('care:'+k,cardTag(k)+ic('check',16),'care-option '+k,press(who===k)+' aria-controls="scene-view"')).join('')}</div>
+ <div class="spread" id="scene-view">${drawerNav(all,who)}<article><div class="lead row"><h1>${s.name}</h1>${quick}</div>
+ <div id="care-panel">${careContent(s,who,all)}</div></article></div></div>`;
 }
 function switchCare(who){
- careChoice=who;
- const panel=$('#care-panel'),bar=$('.care-switch');
- const above=panel.getBoundingClientRect().top-bar.offsetHeight;
- for(const b of $$('button',bar))b.setAttribute('aria-pressed',String(b.dataset.do==='care:'+who));
- $('#shortcuts').innerHTML=shortcuts(who);
- panel.innerHTML=careContent(timeline(mode).find(s=>s.key===key),who);
- if(above<0)window.scrollBy(0,panel.getBoundingClientRect().top-bar.offsetHeight);
+ if(!stageKeys[who])return;
+ careChoice=who;render();
+ $('[data-do="care:'+who+'"]').focus({preventScroll:true})
 }
 function callout(t){return `<div class="callout">${ic('info',18)}<div>${esc(t)}</div></div>`}
 function normalize(v){return v.normalize('NFKC').toLowerCase().replace(/[\s()／/、，·]/g,'')}
@@ -526,12 +546,12 @@ function itemPage(){
  const filters=[['all','全部'],['mom','妈妈'],['baby','宝宝']].map(([k,t])=>btn('person:'+k,t,'pill',press(person===k))).join('');
  const choices=familyTypes.filter(cat=>items.some(r=>r.cat===cat&&(person==='all'||r.who===person)&&
   (scope==='all'|| (scope==='home')===(r.type==='家中备用')&&!(bag&&['离院时看','出院时领'].includes(r.type)))));
- return `<div class="wrap library"><div class="row"><h1>${bag?'住院携带清单':scope==='home'?'居家用品':'全部用品'}</h1>${btn('page:scene','回到'+timeline(mode).find(t=>t.key===key).name+ic('right',15),'jump')}</div>
+ return `<div class="wrap library"><div class="row"><h1>${bag?'住院携带清单':scope==='home'?'居家用品':'全部用品'}</h1>${btn('page:scene','回到'+currentScene().name+ic('right',15),'jump')}</div>
  <div class="filter"><label class="searchbox">${ic('search',21)}<input id="query" type="search" aria-label="查用品" value="${esc(query)}" placeholder="搜名称或用途，如刀纸、换尿" autocomplete="off"></label>
  <div class="row"><div class="pills">${filters}</div><select aria-label="按用途筛选" id="category"><option value="">所有分类</option>${choices.map(v=>`<option ${category===v?'selected':''}>${v}</option>`).join('')}</select></div>
  </div>
  <div class="scopes">${[['all','全部用品'],['bag','住院携带'],['home','居家备用']].map(([s,t])=>btn('filter:'+s,t,'scope',press(scope===s))).join('')}</div>
- <p class="fine">${bag?'按'+(mode==='c'?'剖宫产':'顺产')+'、3 天 2 夜估算，含交接和返程。先看常规用品，医院已提供的可略过。':scope==='all'?'包含两种分娩方式、出院资料和居家用品。住院用量按 3 天 2 夜估算。':'在家按需使用，含以后才会用到的物品。'}</p>
+ <p class="fine">${bag?'按'+(person==='baby'?'':mode==='c'?'剖宫产、':'顺产、')+'3 天 2 夜估算，含交接和返程。先看常规用品，医院已提供的可略过。':scope==='all'?'包含两种分娩方式、出院资料和居家用品。住院用量按 3 天 2 夜估算。':'在家按需使用，含以后才会用到的物品。'}</p>
  <div id="results">${results()}</div>${sourceList(Object.keys(sources).join(' '))}</div>`
 }
 function itemRow(r){
@@ -646,7 +666,7 @@ function render(){
  window.scrollTo(0,0)
 }
 function openItems(s){
- scope=s;page='items';query='';person=s==='all'?'all':careFor();category='';render()
+ scope=s;page='items';query='';person=s==='all'?'all':careChoice;category='';render()
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-do]');
@@ -658,7 +678,7 @@ document.addEventListener('click',e=>{
  switch(action){
   case 'page':if(id==='items'){openItems('all');break}page=id;render();break;
   case 'mode':mode=id;render();break;
-  case 'stage':$('#sheet').close();page='scene';key=id;render();break;
+  case 'stage':if(stageKeys[careChoice].includes(id)){selectedStage[careChoice]=id;render()}break;
   case 'care':switchCare(id);break;
   case 'scope':openItems(id);break;
   case 'filter':scope=id;category='';render();break;
