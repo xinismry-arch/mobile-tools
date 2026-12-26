@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8f5">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>手机访问测试</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh; padding: 32px 22px;
+      display: grid; place-items: center; color: #153f38; background: #f4f8f5;
+      font: 1rem/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(100%, 360px); text-align: center; }
+    header { font-size: .9rem; font-weight: 600; letter-spacing: .14em; color: #45675f; }
+    svg { width: 150px; height: 150px; margin: 26px auto 8px; display: block; }
+    #badge { fill: #16735f; }
+    [data-state="error"] #badge { fill: #a14922; }
+    #tick, #alert, #dots { display: none; }
+    [data-state="ok"] #tick, [data-state="error"] #alert, [data-state="loading"] #dots { display: block; }
+    h1 { font-size: 2rem; line-height: 1.35; margin: 8px 0; font-weight: 700; }
+    p { margin: 6px 0 24px; color: #4b6962; }
+    dl { padding: 4px 20px; border: 1px solid #dce7e1; background: #fff; border-radius: 20px; margin: 0 0 20px; }
+    dl div { display: flex; justify-content: space-between; padding: 13px 0; }
+    dl div + div { border-top: 1px solid #e8eeeb; }
+    dt { color: #536c66; }
+    dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+    button { padding: 14px 20px; width: 100%; border: none; border-radius: 16px; color: white;
+             background: #116955; font: inherit; font-weight: 600; cursor: pointer; }
+    button:active { background: #0b5042; }
+    button:disabled { background: #536f69; cursor: wait; }
+    footer { margin-top: 24px; color: #58726c; font-size: .875rem; }
+  </style>
+  <script src="check.js" defer></script>
+</head>
+<body>
+  <main data-state="loading">
+    <header>手机访问测试</header>
+    <svg viewBox="0 0 160 160" aria-hidden="true">
+      <circle cx="80" cy="80" r="72" fill="#e8f2eb"/>
+      <circle cx="80" cy="80" r="58" fill="#d1e9dd"/>
+      <circle id="badge" cx="80" cy="80" r="44"/>
+      <g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path id="tick" d="m60 81 14 14 26-29"/>
+        <path id="alert" d="M80 61v23m0 14v1"/>
+      </g>
+      <g id="dots" fill="#fff"><circle cx="65" cy="80" r="4"/><circle cx="80" cy="80" r="4"/><circle cx="95" cy="80" r="4"/></g>
+    </svg>
+    <section role="status" aria-live="polite" aria-atomic="true">
+      <h1>页面已打开</h1>
+      <p>正在检查网站连接…</p>
+    </section>
+    <noscript>浏览器未启用 JavaScript，无法测量响应时间。</noscript>
+    <dl>
+      <div><dt>网站托管</dt><dd>GitHub Pages</dd></div>
+      <div><dt>本次请求耗时</dt><dd id="duration">—</dd></div>
+    </dl>
+    <button type="button" disabled>正在测试…</button>
+    <footer>可切换 Wi-Fi 和手机流量，分别测试。</footer>
+  </main>
+</body>
+</html>
