@@ -56,16 +56,30 @@ aside{position:sticky;top:18px}
 .quick{width:100%;justify-content:flex-start;gap:10px;font-size:14px;font-weight:550;min-height:63px;border-radius:12px}
 .quick img{width:62px;height:48px;object-fit:cover;border-radius:10px}
 .quick svg{margin-left:auto;color:var(--faint)}
-.lead{margin-bottom:21px}
-.lead p{margin-top:6px;color:var(--sub);font-size:16px}
+.lead{margin-bottom:6px}
 .jump,.link{color:var(--green);font-size:14px;min-height:38px;gap:3px}
 .jump{font-weight:600}
-.jumpers{display:none}
+.care-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0 14px}
+.care-option{border-radius:18px;overflow:hidden;min-height:84px;justify-content:flex-start;font-size:19px;font-weight:650;padding:10px 22px;gap:9px}
+.care-option .portrait{width:89px;height:89px}
+.care-option.baby .portrait{width:83px;height:83px}
+.care-option[aria-pressed=false]{background:var(--card);color:var(--sub);box-shadow:inset 0 0 0 1px #d7dfd7}
+.care-option[aria-pressed=false] .portrait{opacity:.68}
+.care-option[aria-pressed=false] svg{visibility:hidden}
+.care-option[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--dark)}
+.care-option svg{border-radius:50%;padding:2px;background:var(--dark);color:white;stroke-width:2.7}
+.summary{color:var(--dark);background:var(--tag);padding:14px 24px;font-size:15px}
+#care-panel{overflow-anchor:none}
+@media(min-width:801px){
+ .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps .step:nth-child(2){border-top:0}
+ .steps .step:only-child{grid-column:1/-1}
+}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .column{min-width:0;overflow:hidden}
 .mom{--wash:#fceddf;--dark:#81452e;--tag:#fff4eb;--tagline:#f7e2d4;--dot:#cd815f}
 .baby{--wash:#e2efe5;--dark:#25604e;--tag:#eef6ee;--tagline:#d9eadd;--dot:#5b9278}
-.column h2,.jumpcard{background:var(--wash);color:var(--dark);position:relative;display:flex;align-items:center;isolation:isolate}
+.column h2,.care-option{background:var(--wash);color:var(--dark);position:relative;display:flex;align-items:center;isolation:isolate}
 .column h2{min-height:101px;padding:16px 25px;letter-spacing:.055em}
 .portrait{background:var(--art) no-repeat left center/200% 100%;width:110px;height:110px;position:absolute;bottom:0;right:8%;z-index:-1}
 .baby .portrait{background-position:right center;width:102px;height:102px}
@@ -158,7 +172,7 @@ textarea{display:block;width:100%;resize:vertical;min-height:116px;padding:12px;
 .note time{font-size:14px;color:var(--sub)}
 .note p{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(hover:hover){
- button:not([aria-pressed=true]):not(.primary):not(.chip):not(.figure):not(.jumpcard):hover{background:#edf2eb}
+ button:not([aria-pressed=true]):not(.primary):not(.chip):not(.figure):not(.care-option):hover{background:#edf2eb}
  .chip:hover{box-shadow:inset 0 0 0 1px var(--dot,#638a78)}
  .link:hover,.jump:hover{text-decoration:underline;text-underline-offset:3px}
 }
@@ -221,20 +235,15 @@ textarea{display:block;width:100%;resize:vertical;min-height:116px;padding:12px;
  .whenrow{gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
  .days{margin-top:5px}
  .when{min-height:40px;font-size:14px;letter-spacing:0;border-radius:9px}
- .lead{margin-bottom:12px}
- .lead p{margin-top:3px;font-size:15px}
+ .summary{padding:11px 16px;font-size:14px}
  h1{font-size:24px}
- .jumpers{display:grid;grid-template-columns:1fr 1fr;gap:9px;position:sticky;top:0;z-index:2;background:var(--paper);padding:7px 0 10px}
+ .care-switch{gap:9px;padding:7px 0 10px}
  .lead{margin-bottom:4px}
- .jumpcard{font-size:16px;gap:3px;font-weight:650;min-height:68px;padding:8px 10px;justify-content:flex-start;border-radius:16px;overflow:hidden}
- .jumpcard .portrait{width:73px;height:73px;right:0;bottom:-1px}
- .jumpcard.baby .portrait{width:67px;height:67px;bottom:1px;right:2px}
+ .care-option{font-size:16px;gap:3px;font-weight:650;min-height:68px;padding:8px 10px;justify-content:flex-start;border-radius:16px;overflow:hidden}
+ .care-option .portrait{width:73px;height:73px;right:0;bottom:-1px}
+ .care-option.baby .portrait{width:67px;height:67px;bottom:1px;right:2px}
  .pair{display:flex;flex-direction:column;gap:14px}
- .column{width:100%;scroll-margin-top:85px}
- article .column:first-child h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- article .column:first-child{border-top:3px solid var(--wash)}
- article .column h2{font-size:15px;letter-spacing:0;padding:8px 17px;min-height:38px}
- article .column h2 .portrait{display:none}
+ .column{width:100%}
  .step{margin:0 16px;padding:16px 0 17px}
  .step p{font-size:15px}
  .chips{margin-top:10px;gap:7px}
@@ -262,10 +271,10 @@ textarea{display:block;width:100%;resize:vertical;min-height:116px;padding:12px;
  .wrap{width:calc(100% - 22px)}
  .when{font-size:13px}
  .whenrow{gap:4px}
- .jumpcard .portrait{width:63px;height:63px;right:-4px}
- .jumpcard.baby .portrait{width:60px;height:60px;right:0}
- .jumpcard{min-height:62px;font-size:15px;padding:6px 9px}
- .jumpcard svg{display:none}
+ .care-option .portrait{width:63px;height:63px;right:-4px}
+ .care-option.baby .portrait{width:60px;height:60px;right:0}
+ .care-option{min-height:62px;font-size:15px;padding:6px 9px}
+ .care-option svg{width:14px;height:14px}
  .modes button{min-width:50px;font-size:13px;padding:4px 7px}
  .pill{padding-inline:8px}
  .brand{font-size:16px}
@@ -278,8 +287,9 @@ textarea{display:block;width:100%;resize:vertical;min-height:116px;padding:12px;
 @media(max-width:345px){
  .when{font-size:12px}
  .pills{gap:2px}
- .jumpcard{font-size:14px}
- .jumpcard .portrait{right:-8px}
+ .care-option{font-size:14px}
+ .care-option svg{display:none}
+ .care-option .portrait{right:-8px}
  .step p{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
@@ -326,7 +336,8 @@ const [items,art]=[[{"id":"1","mode":"both","who":"mom","cat":"证件手续","na
 const papers = ['办理住院','报到时先出示证件和住院通知，问诊时再递产检资料。','1 3 10 5 6 8'];
 const handoff = ['第一套衣物','问护士收哪几样。允许自备时，从住院总量里取出这些，要求整包交就不拆。','75:1套 76:1条 71:2片'];
 const change = ['换一次尿裤','洗手，铺垫，打开新尿裤。用温水润湿棉柔巾，从前往后清洁、拍干，换新后洗手。手始终护住宝宝。','71 72 74 82'];
-const feed = ['第一次喂奶','妈妈和宝宝情况允许时，请护士帮忙摆好姿势、看含接。用小方巾轻按嘴角的奶渍，用完拿走。','40 79 89'];
+const feed = ['第一次喂奶','妈妈和宝宝情况允许时，请护士帮忙摆好姿势、看含接。用小方巾轻按嘴角的奶渍，用完拿走。','79 88'];
+const apart = ['宝宝暂时不在身边','向病区了解宝宝在哪里照护、目前怎么喂养，以及怎样查询吃奶和尿便情况。','88'];
 const together = ['母婴暂时分开时','先问病区什么时候开始挤奶、收什么容器、怎么送。需要吸奶器时，请护士先示范。','91 92 94 95 96 97'];
 const rest = ['睡着后','把宝宝仰卧放回独立、平坦坚实的婴儿床。只留贴合的床单，移开包被、奶巾、枕头和换尿垫。','H2 H3'];
 const danger='宝宝在出生 24 小时内发黄，或任何时候难以唤醒、拒奶、呼吸费力，立即叫医护，别等查房。';
@@ -360,7 +371,7 @@ const sources={
 function timeline(mode){
  const c = mode === 'c';
  return [
- {key:'arrive',name:'入院清点',intro:'先拿证件和宝宝第一套衣物。点名称看用法。',mom:[
+ {key:'arrive',name:'入院清点',intro:{mom:'先拿入院证件和产检资料。点物品名看用法。',baby:'先取宝宝第一套衣物。点物品名看用法。'},mom:[
  papers,
  ['待产和护理','刀纸是否拆封、垫子用哪一款，按本院要求。刀纸垫在体外，产褥垫铺在床上。','18 19 37 38'],
  ['病房换洗','先拿一套换洗衣物。水杯放手边，什么时候能喝水听医嘱。','40 44 54 55 25'],
@@ -370,13 +381,13 @@ function timeline(mode){
  ['病房换尿和换衣','先放一片尿裤、一张换尿垫和干棉柔巾在手边。衣服沾湿或弄脏就换。','71 72 74 75 87'],
  ['喂奶和擦嘴','先留干净小方巾。奶瓶、配方奶按病区喂养安排，奶具消毒柜通常放家里。','79 99 100 103'],
  ['住院总量参考','以 3 天 2 夜为例，尿裤约 30 片、衣服 4～5 套，含交接和回家路上用的。','71:约30片 75:4–5套']
- ],refs:'yy zs pre food'},
- {key:'before',name:c?'术前一天':'临产前',intro:c?'问清几点报到、什么时候停吃停喝、原来的药怎么用。':'确认入院指征、夜间入口和产房接收的用品。',mom:[
+ ],refs:{mom:'yy zs pre',baby:'yy zs food clean'}},
+ {key:'before',name:c?'术前一天':'临产前',intro:{mom:c?'问清几点报到、什么时候停吃停喝、原来的药怎么用。':'确认入院指征、夜间入口和产房接收的用品。',baby:'备好出生时要交的衣物、尿裤和包被。'},mom:[
  c?['先对医嘱','拿着入院通知逐条确认禁食、禁饮和当天用药。若时间不清楚，直接联系产科或麻醉团队。','10 8 9 16']:['确认何时到院','按产检医生交代的入院指征和路线准备。遇到破水、出血或胎动异常，立即联系产科就医。','16 5 6 8'],
  ['资料放一起','身份证、医保、产检单放在一起，有特殊病史时带上外院资料。','14 1 3 6 7'],
  c?['先把术后用品找出来','看清普通垫、计量垫和贴身卫生巾的包装。医院要求什么规格就用什么。','19 20 21 22 38']:['待产时用','水杯和擦汗巾方便随手拿。饮食听产房安排，刀纸没有要求就先别拆。','25 29 18 19']
- ],baby:[handoff,['提前换洗','贴身衣物和小方巾先洗净晾干，净衣和用过的分开放。','75 79 86 87'],['返程坐车','乘汽车回家时，提前按座椅和车辆说明书安装适合新生儿的后向式安全座椅。','129']],refs:c?'pre zj yy':'v warn yy'},
- {key:'birth',name:c?'手术当天':'待产中',intro:c?'进手术室前，先核对身份、禁食禁饮和用药情况。':'待产时把随手用的东西拿出来，听产房安排。',mom:c?[
+ ],baby:[handoff,['提前换洗','贴身衣物和小方巾先洗净晾干，净衣和用过的分开放。','75 79 86 87'],['返程坐车','乘汽车回家时，提前按座椅和车辆说明书安装适合新生儿的后向式安全座椅。','129']],refs:{mom:c?'pre zj yy':'v warn yy labour',baby:'yy zs car'}},
+ {key:'birth',name:c?'手术当天':'待产中',intro:{mom:c?'进手术室前，先核对身份、禁食禁饮和用药情况。':'待产时把随手用的东西拿出来，听产房安排。',baby:'确认出生交接用品和第一次喂养的安排。'},mom:c?[
  ['进手术室前','告诉医护最后一次吃喝和服药的时间，说明过敏史。有变化也直接说。','8 9 6'],
  ['换手术衣','按要求摘下首饰、发夹、眼镜及隐形眼镜，收好随身物。保留身份腕带。','32 144'],
  ['按通知递交','先看清要求的垫子类型和数量。是否穿弹力袜听医嘱，备皮和导尿交给医护。','19 20 21 51']
@@ -384,25 +395,25 @@ function timeline(mode){
  ['产房接收','按要求交胎监带、刀纸或护理垫。需要预折刀纸时先看护士示范。','24 18 19 22'],
  ['擦汗和喝水','毛巾轻按汗水，长发松松扎好。先问能否吃喝，允许后再取水杯或加餐。','29 30 25 27'],
  ['如果临时转手术','马上听医护安排，说明最近一次进食饮水、用药时间和过敏史。','8 9 32']
- ],baby:[handoff,['出生后核对','和护士核对宝宝的身份标识，问清宝宝在哪里、何时可以接触和第一次喂养。','75 79'],together],refs:c?'zj pre yy food':'yy zj food'},
- {key:'back',name:c?'术后回房':'产后回房',intro:'先把呼叫器放到妈妈伸手可及的位置，再取干净垫巾。',mom:[
+ ],baby:[handoff,['出生后核对','和护士核对宝宝的身份标识，问清宝宝在哪里、何时可以接触和第一次喂养。','75 79'],apart],refs:{mom:c?'zj pre':'yy zj',baby:'yy zs food'}},
+ {key:'back',name:c?'术后回房':'产后回房',intro:{mom:'先把呼叫器放到妈妈伸手可及的位置，再取干净垫巾。',baby:'回房后，先了解宝宝第一次吃奶和换尿裤的情况。'},mom:[
  care,
  c?['翻身和管路','需要翻身、换垫或如厕先按铃。让护士协助避开伤口和管路，不要拉拽尿管或自己拔管。','19 46 50']:clean,
  c?['喝水和吃饭','问清能否饮水、从哪类食物开始。允许后才取杯子和餐具。','25 26 64 65']:['第一次下床','先请医护确认能否起身，尤其是麻醉后。有人扶稳再走，头晕或排尿困难及时按铃。','44 46'],
- ['准备亲喂','换方便解开的衣服。请护士示范让妈妈和宝宝都舒服的姿势，别让宝宝压到伤口。','40 89']
- ],baby:[feed,change,together],warning:bleeding,refs:'zj post v warn diaper food'},
- {key:'night',name:'当天晚上',intro:'夜里先找好呼叫器，干净垫巾、尿裤和小方巾放在手边。',mom:[
+ ['准备亲喂','换方便解开的衣服。请护士示范让妈妈和宝宝都舒服的姿势，别让宝宝压到伤口。','40 89'],together
+ ],baby:[feed,change,apart],warning:{mom:bleeding,baby:danger},refs:{mom:'zj post v warn food pump',baby:'food diaper yellow'}},
+ {key:'night',name:'当天晚上',intro:{mom:'把呼叫器和替换用的干净垫巾放在手边。',baby:'尿裤和小方巾放在手边，喂完再安顿宝宝睡觉。'},mom:[
  c?['切口痛或要翻身','疼痛影响休息、喂奶或翻身时，请护士评估止痛和体位。管路不舒服就按铃。','40 89 19']:['会阴痛或要如厕','按医护示范清洁和换垫。疼痛明显或排不出尿就按铃，冷敷先征得同意。','48 49 37'],
  ['夜里换垫','先洗手。湿脏了及时换，换下的垫子先问护士要不要留作观察或计量。','19 22 37 38'],
  ['起夜和休息','还没获准下床或感到头晕时先按铃。第一次起身请医护协助，别独自去洗手间。','44 46 61']
- ],baby:[['夜里喂奶','把小方巾放在手边。妈妈困倦或抱不稳时，先呼叫协助，再接抱宝宝。','79 40'],change,rest],warning:bleeding,refs:'zj post v warn food diaper sleep'},
- {key:'morning',name:'次日早晨',intro:c?'查房时问清今天能怎么吃、怎么活动、管路怎么处理。':'查房时问清出血、会阴恢复和排尿情况。',mom:[
+ ],baby:[['夜里喂奶','把小方巾放在手边。妈妈困倦或抱不稳时，先呼叫协助，再接抱宝宝。','79'],change,rest],warning:{mom:bleeding,baby:danger},refs:{mom:'zj post v warn',baby:'food diaper sleep yellow'}},
+ {key:'morning',name:'次日早晨',intro:{mom:c?'查房时问清今天能怎么吃、怎么活动、管路怎么处理。':'查房时问清出血、会阴恢复和排尿情况。',baby:'趁查房，问清宝宝吃奶、尿便和黄疸检查的情况。'},mom:[
  c?['床边查房','说明切口疼痛、出血和排气情况。问何时能吃喝、何时由医护处理尿管、伤口要不要换药。','25 52 37']:clean,
  ['起身、如厕','先请医护确认能下床，有人扶着坐稳、站稳再走。出现头晕立刻停下求助，排尿困难告诉护士。','44 47 62'],
  ['洗漱换衣','坐稳再洗脸刷牙，换上干净内裤和前开襟衣物。腰口避开不舒服的位置。','54 55 38 40'],
  ['喂奶不舒服时','请护士看一次完整的含接。溢乳再取防溢乳垫，湿后及时更换。','41 42 90']
- ],baby:[['查房时问三件事','最近一次吃奶怎么样、有没有尿和胎便、什么时候看体重和黄疸。病区记录可以直接用。','88 133'],change,['换湿衣服','发现领口、背部或裤子湿了就取干净的替换，脏衣另放。','75 79 87']],warning:danger,refs:'post c v diaper yellow food'},
- {key:'leave',name:'出院当天',intro:'先拿齐母婴两份出院资料，问清下一次复查的时间和地点。',mom:[
+ ],baby:[['查房时问三件事','最近一次吃奶怎么样、有没有尿和胎便、什么时候看体重和黄疸。病区记录可以直接用。','88 133'],change,['换湿衣服','发现领口、背部或裤子湿了就取干净的替换，脏衣另放。','75 79 87']],warning:{mom:bleeding,baby:danger},refs:{mom:'post c v food warn',baby:'diaper yellow food'}},
+ {key:'leave',name:'出院当天',intro:{mom:'拿好出院单和处方，问清复诊安排。',baby:'先核对复测和筛查安排，再准备返程用品。'},mom:[
  ['带回医嘱和药','对好药名、剂量和下一次用药时间。问清伤口怎么护理、哪些情况要复诊。','131 132 52 138'],
  ['换衣回家','坐稳后换宽松衣裤和防滑鞋，留一片干净卫生巾路上用。','122 123 37 38'],
  ['办完手续再离开','收好证件、发票和结算资料，退还借用品，检查插座和床边。','1 3 137 139 105 107']
@@ -410,21 +421,21 @@ function timeline(mode){
  ['体重、黄疸和筛查','问清体重复查、黄疸复测、接种安排和未出报告怎么查。','133 134 135 138'],
  ['出生证明','核对宝宝姓名用字和证件信息。还没办好就问清办理地点和所需材料。','17 12 136 2'],
  ['回家路上','换干净衣物和尿裤，留几片备用。乘车时用适合新生儿的后向式安全座椅。','75:1套 71:备用3片 72 129']
- ],refs:'home yellow c v'},
- {key:'home',name:'居家准备',intro:'回家后最先会用到睡觉、换尿和喂奶的地方。',mom:[
+ ],refs:{mom:'home c v',baby:'home yellow car'}},
+ {key:'home',name:'居家准备',intro:{mom:'把换洗用品、出院单和处方放在方便拿的地方。',baby:'回家后最先会用到睡觉、换尿和喂奶的地方。'},mom:[
  ['休息和换洗','干净垫巾和换洗衣裤放在容易拿到的位置。伤口护理按出院医嘱。','19 37 38 40 52'],
  ['复查和用药','把出院单和处方放在一起，确认最近一次复诊时间和联系方法。','131 132 138'],
  ['需要挤奶时','先学会正确安装和清洁配件。需要存奶再准备合适的容器和标签。','91 92 93 94 95']
- ],baby:[rest,['换尿区','先把尿裤、干净换尿垫和棉柔巾放在伸手可及处。不要把宝宝单独留在高处。','H8 H9 71 72'],['用过的奶具','每次用后拆开、清洗、冲净。按产品说明和护理要求消毒，彻底晾干后收好。消毒柜不能代替清洗。','99 101 103 102'],['洗澡前','先备好浴巾和干净衣物，确认水温。全程伸手扶住宝宝，离开时把宝宝一起抱走。','H13 H14 H15 80 75']],refs:'home sleep diaper clean c v'},
- {key:'handoff',name:'宝宝出生',intro:'出生交接时，先确认医院提供哪些、还需要自备哪些。',baby:[handoff,['核对身份','按护士提示核对身份腕带和母婴信息，问清宝宝下一步在哪里接受照护。','5 88'],feed,['如果需要补喂','先让医护明确喂什么、用什么方式和用量，请对方示范。奶瓶、奶嘴、配方奶按实际安排取用。','98 99 100']],mom:[together],refs:'yy zs food clean'},
- {key:'day1',name:'宝宝第1天',intro:'出生后最初 24 小时，重点看吃奶、第一次尿和胎便。',baby:[feed,change,newborn,['脐部和衣物','换尿裤时看看脐部有没有沾湿，尿裤上缘避开脐部。湿污了请护士示范怎么清洁。','85 71 75']],mom:[['抱宝宝前','洗净双手，先让自己坐稳或躺稳，再请人协助接抱。伤口疼、困倦就按铃。','120 40 89']],warning:danger,refs:'food diaper yellow'},
- {key:'firstnight',name:'宝宝首晚',intro:'宝宝出生后的第一个夜晚。喂完、换好，就放回小床。',baby:[['宝宝醒来要吃奶','观察转头找奶、张嘴等信号。按病区喂养指导回应，请护士帮助判断是否吃得有效。','79 88'],change,rest],mom:[['困了先求助','抱着宝宝开始犯困时，请人帮忙把宝宝放回小床。不要在沙发或椅子上抱着宝宝睡。','40 89']],warning:danger,refs:'food diaper sleep yellow'},
- {key:'day2',name:'宝宝第2天',intro:'出生后 24～48 小时，趁查房把吃奶、排泄、体重和黄疸一起问清。',baby:[
+ ],baby:[rest,['换尿区','先把尿裤、干净换尿垫和棉柔巾放在伸手可及处。不要把宝宝单独留在高处。','H8 H9 71 72'],['用过的奶具','每次用后拆开、清洗、冲净。按产品说明和护理要求消毒，彻底晾干后收好。消毒柜不能代替清洗。','99 101 103 102'],['洗澡前','先备好浴巾和干净衣物，确认水温。全程伸手扶住宝宝，离开时把宝宝一起抱走。','H13 H14 H15 80 75']],refs:{mom:'home c v pump clean',baby:'home sleep diaper clean bath'}},
+ {key:'handoff',name:'宝宝出生',intro:{mom:'如果暂时不能亲喂，先问清病区的挤奶和送奶安排。',baby:'出生交接时，先确认医院提供哪些、还需要自备哪些。'},baby:[handoff,['核对身份','按护士提示核对身份腕带和母婴信息，问清宝宝下一步在哪里接受照护。','5 88'],feed,['如果需要补喂','先让医护明确喂什么、用什么方式和用量，请对方示范。奶瓶、奶嘴、配方奶按实际安排取用。','98 99 100']],mom:[together],refs:{mom:'food pump clean',baby:'yy zs food clean'}},
+ {key:'day1',name:'宝宝第1天',intro:{mom:'抱宝宝前，先让自己坐稳或躺稳。',baby:'出生后最初 24 小时，重点看吃奶、第一次尿和胎便。'},baby:[feed,change,newborn,['脐部和衣物','换尿裤时看看脐部有没有沾湿，尿裤上缘避开脐部。湿污了请护士示范怎么清洁。','85 71 75']],mom:[['抱宝宝前','洗净双手，先让自己坐稳或躺稳，再请人协助接抱。伤口疼、困倦就按铃。','120 40 89']],warning:{baby:danger},refs:{mom:'post v food warn',baby:'food diaper yellow cord'}},
+ {key:'firstnight',name:'宝宝首晚',intro:{mom:'夜里喂奶时，困了就请人帮忙接抱。',baby:'宝宝出生后的第一个夜晚。喂完、换好，就放回小床。'},baby:[['宝宝醒来要吃奶','观察转头找奶、张嘴等信号。按病区喂养指导回应，请护士帮助判断是否吃得有效。','79 88'],change,rest],mom:[['困了先求助','抱着宝宝开始犯困时，请人帮忙把宝宝放回小床。不要在沙发或椅子上抱着宝宝睡。','40 89']],warning:{baby:danger},refs:{mom:'sleep food warn',baby:'food diaper sleep yellow'}},
+ {key:'day2',name:'宝宝第2天',intro:{mom:'喂奶时疼痛或需要挤奶，可以请护士现场指导。',baby:'出生后 24～48 小时，趁查房把吃奶、排泄、体重和黄疸一起问清。'},baby:[
  ['看看吃奶和尿便','把最近几次吃奶、尿便的情况告诉护士。喂起来费劲，请护士现场看一次。','79 71 88'],
  ['看体重和黄疸','问清体重变化、黄疸测过没有、何时再测。发现发黄及时告诉医护。','133'],
  ['了解筛查进度','问清哪些筛查和接种已完成，哪些还在等，结果从哪里查。','134 135'],
  ['换洗和脐部','换干净衣服时顺便看看脐部。有红肿、分泌物或异味，及时请医护查看。','75 85 87']
- ],mom:[['继续哺乳','如果含接疼痛，请护士帮助调整姿势。需要挤奶或储奶时先问清病区安排。','41 90 91 94']],warning:danger,refs:'food yellow home diaper'}
+ ],mom:[['继续哺乳','如果含接疼痛，请护士帮助调整姿势。需要挤奶或储奶时先问清病区安排。','41 90 91 94']],warning:{baby:danger},refs:{mom:'food pump clean warn',baby:'food yellow home diaper cord'}}
  ];
 }
 
@@ -434,6 +445,8 @@ const btn=(act,label,cl='',attr='')=>`<button type="button" class="${cl}" data-d
 const press=v=>`aria-pressed="${!!v}"`;
 const link=(href,name)=>`<a href="${esc(href)}" target="_blank" rel="noreferrer noopener">${esc(name)} ${ic('exit',14)}</a>`;
 const noteKey='carebook-notes-v1';
+let careChoice=null;
+const careFor=()=>careChoice||(['handoff','day1','firstnight','day2'].includes(key)?'baby':'mom');
 let mode='c',page='scene',key='arrive',scope='all',person='all',query='',category='',draft='',editing='',trash='',notes=[],canSave=true;
 let timer;
 function toast(s){
@@ -459,7 +472,11 @@ function cardTag(k){return `<span class="portrait" aria-hidden="true"></span><sp
 function drawerNav(all){
  const pick=arr=>arr.map(s=>btn('stage:'+s.key,s.name,'when',press(key===s.key))).join('');
  return `<aside><div class="times"><div class="timeslabel">${ic('clock',18)}住院前后</div><div class="whenrow">${pick(all.slice(0,8))}</div><div class="timeslabel">${ic('heart',18)}宝宝出生后</div><div class="whenrow days">${pick(all.slice(8))}</div></div>
- <div class="guides"><h3>常用图解</h3>${['18','19'].map((i,n)=>btn('item:'+i,art[i].main[0][2]+`<span>${n?'产褥垫怎么铺':'刀纸怎么折'}</span>`+ic('right',15),'quick')).join('')}</div></aside>`
+ <div id="shortcuts">${shortcuts(careFor())}</div></aside>`
+}
+function shortcuts(who){
+ if(who==='baby')return '';
+ return `<div class="guides"><h3>常用图解</h3>${['18','19'].map((i,n)=>btn('item:'+i,art[i].main[0][2]+`<span>${n?'产褥垫怎么铺':'刀纸怎么折'}</span>`+ic('right',15),'quick')).join('')}</div>`
 }
 function chip(t){
  const [k,num]=t.split(':'),r=index.get(k);
@@ -468,16 +485,27 @@ function chip(t){
 function step([title,action,ids]){
  return `<section class="step"><h3>${title}</h3><p>${action}</p><div class="chips">${ids.split(' ').map(chip).join('')}</div></section>`
 }
+function careContent(s,who){
+ const warning=s.warning?.[who];
+ return `<section class="column carecontent ${who}" aria-label="${people[who]}">
+ <p class="summary">${s.intro[who]}</p><div class="steps">${s[who].map(step).join('')}</div></section>
+ ${warning?callout(warning):''}${sourceList(s.refs[who])}`
+}
 function sceneBody(){
- const all=timeline(mode),s=all.find(t=>t.key===key);
- const order=s.key=== 'home'||all.indexOf(s)<8?['mom','baby']:['baby','mom'];
+ const all=timeline(mode),s=all.find(t=>t.key===key),who=careFor();
  const quick=s.key==='arrive'?btn('scope:bag','住院携带清单'+ic('right',16),'jump'):s.key==='home'?btn('scope:home','居家用品'+ic('right',16),'jump'):'';
- const refs=s.refs+({before:' car labour',leave:' car',day1:' cord',day2:' cord',home:' bath',arrive:' clean'}[key]||'');
- return `<div class="wrap spread">${drawerNav(all)}<article><div class="lead"><div class="row"><h1>${s.name}</h1>${quick}</div><p>${s.intro}</p></div>
- <div class="jumpers">${order.map(k=>btn('jump:'+k,cardTag(k)+ic('down',15),'jumpcard '+k)).join('')}</div>
- <div class="pair">${order.map(k=>`<section id="${k}" class="column ${k}"><h2>${cardTag(k)}</h2>${s[k].map(step).join('')}</section>`).join('')}</div>
- ${s.warning?callout(s.warning):''}
- ${sourceList(refs)}</article></div>`;
+ return `<div class="wrap spread">${drawerNav(all)}<article><div class="lead row"><h1>${s.name}</h1>${quick}</div>
+ <div class="care-switch" role="group" aria-label="照顾对象">${Object.keys(people).map(k=>btn('care:'+k,cardTag(k)+ic('check',16),'care-option '+k,press(who===k)+' aria-controls="care-panel"')).join('')}</div>
+ <div id="care-panel">${careContent(s,who)}</div></article></div>`;
+}
+function switchCare(who){
+ careChoice=who;
+ const panel=$('#care-panel'),bar=$('.care-switch');
+ const above=panel.getBoundingClientRect().top-bar.offsetHeight;
+ for(const b of $$('button',bar))b.setAttribute('aria-pressed',String(b.dataset.do==='care:'+who));
+ $('#shortcuts').innerHTML=shortcuts(who);
+ panel.innerHTML=careContent(timeline(mode).find(s=>s.key===key),who);
+ if(above<0)window.scrollBy(0,panel.getBoundingClientRect().top-bar.offsetHeight);
 }
 function callout(t){return `<div class="callout">${ic('info',18)}<div>${esc(t)}</div></div>`}
 function normalize(v){return v.normalize('NFKC').toLowerCase().replace(/[\s()／/、，·]/g,'')}
@@ -618,7 +646,7 @@ function render(){
  window.scrollTo(0,0)
 }
 function openItems(s){
- scope=s;page='items';query='';person='all';category='';render()
+ scope=s;page='items';query='';person=s==='all'?'all':careFor();category='';render()
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-do]');
@@ -631,7 +659,7 @@ document.addEventListener('click',e=>{
   case 'page':if(id==='items'){openItems('all');break}page=id;render();break;
   case 'mode':mode=id;render();break;
   case 'stage':$('#sheet').close();page='scene';key=id;render();break;
-  case 'jump':$('#'+id).scrollIntoView({block:'start'});break;
+  case 'care':switchCare(id);break;
   case 'scope':openItems(id);break;
   case 'filter':scope=id;category='';render();break;
   case 'person':person=id;category='';render();break;
